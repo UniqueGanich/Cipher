@@ -5,15 +5,19 @@
 export module MainMenu;
 import std;
 import Function;
+import ReadText;
 
 static void printMainMenu()
 {
 	clearAll();
-	std::println("\033[94m\n"
-		"ВЫБЕРИТЕ ЧТО ШИФРОВАТЬ\n"
+	std::println("\033[94m"
+		"ВЫБЕРИТЕ ФУНКЦИЮ\n"
 		"----------------------------\n"
-		"1. Выбрать текстовый файл\n"
-		"2. Ввести текст\n"
+		"1. Зашифровать текстовый файл\n"
+		"2. Зашифровать введённый текст\n"
+		"\n"
+		"3. Расшифровать текстовый файл\n"
+		"4. Расшифровать текстовый файл и создать текстовый файл\n"
 		"\n"
 		"ЧТОБЫ ВЫЙТИ, НАЖМИТЕ Esc"
 		"\033[0m");
@@ -22,20 +26,26 @@ static void printMainMenu()
 
 export void mainMenu()
 {
-	std::string notification;
+	std::string notification = "";
 	while (true)
 	{
 		printMainMenu();
 		println("{}", notification);
+		notification = "";
 
 		int key = _getch();
 		switch (key)
 		{
 			case '1':
-				notification = "";
+				notification = "\033[92mЗашифрованный файл находится рядом с .exe и называется \"cipher.txt\"\033[0m";
 				break;
 			case '2':
-				notification = "";
+				cipherText();
+				notification = "\033[92mЗашифрованный файл находится рядом с .exe и называется \"cipher.txt\"\033[0m";
+				break;
+			case '3':
+				break;
+			case '4':
 				break;
 			case 27:
 				return;

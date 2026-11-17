@@ -9,5 +9,8 @@ int main()
 	GetConsoleMode(hOut, &mode);
 	SetConsoleMode(hOut, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
 
+	SetConsoleCP(CP_UTF8);
+	SetConsoleOutputCP(CP_UTF8);
+
 	mainMenu();
 }
