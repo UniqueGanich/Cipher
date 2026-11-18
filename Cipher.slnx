@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Cipher/Cipher.vcxproj" />
+  <Project Path="Cipher/Cipher.vcxproj" Id="0827bd42-4689-460b-947b-9ffe671524ed" />
 </Solution>

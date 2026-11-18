@@ -6,10 +6,10 @@ export std::string encrypt(const std::vector<unsigned char>& inputData)
     std::string password;
     while (true)
     {
-    std::print("Введите пароль для шифрования: ");
-    std::getline(std::cin, password);
-    if (!password.empty()) break;
-    std::print("\x1b[2K\r");
+        std::print("Введите пароль для шифрования: ");
+        std::getline(std::cin, password);
+        if (!password.empty()) break;
+        std::print("\x1b[2K\r");
     }
 
     std::string dataEncrypt;
@@ -22,12 +22,16 @@ export std::string encrypt(const std::vector<unsigned char>& inputData)
     return dataEncrypt;
 }
 
-export std::string decryptWithPassword(const std::string& encryptedData)
+export std::string decrypt(const std::string& encryptedData)
 {
     std::string password;
-    std::cout << "Введите пароль для расшифровки: ";
-    std::getline(std::cin, password);
-    if (password.empty()) return "";
+    while (true)
+    {
+        std::print("Введите пароль для расшифровки: ");
+        std::getline(std::cin, password);
+        if (!password.empty()) break;
+        std::print("\x1b[2K\r");
+    }
 
     std::string decryptedData;
     for (size_t i = 0; i < encryptedData.size(); i++)

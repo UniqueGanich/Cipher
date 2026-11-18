@@ -8,7 +8,7 @@ static void printTextMenu()
 {
 	clearAll();
 	std::println("\033[94m"
-		"ВВЕДИТЕ ТЕКСТ ДЛЯ ШИФРОВКИ:\n"
+		"ВВЕДИТЕ ТЕКСТ:\n"
 		"----------------------------\033[0m");
 }
 
@@ -28,7 +28,13 @@ static std::vector<unsigned char> getText()
 export void cipherText()
 {
 	std::vector <unsigned char> original = getText();
-	std::string encryptedBytes = encrypt(original);
-	std::string hexToSave = bytesToHex(encryptedBytes);
+	std::string hexToSave = bytesToHex(encrypt(original));
 	saveToTxt("cipher.txt", hexToSave);
+}
+
+export std::string decipherText()
+{
+	std::vector <unsigned char> original = getText();
+	std::string hexBytes = hexToBytes(original);
+	return decrypt(hexBytes);
 }
